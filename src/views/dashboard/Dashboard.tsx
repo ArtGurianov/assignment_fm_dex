@@ -1,32 +1,18 @@
-import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  Checkbox,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-  Typography,
-  useTheme,
-} from "@mui/material";
-import IconButton from "@mui/material/IconButton";
+import { useState } from "react";
+import { Box, Button, Checkbox, Typography, useTheme } from "@mui/material";
 import SearchBar from "../../components/text/SearchText";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { getAllBlogs } from "../../store/blogs";
 import { selectBlogSearch } from "../../store/blogs/selectors";
-import Text2 from "../../components/text/Text2";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import { useNavigate } from "react-router-dom";
+import { DashboardOrders } from "./DashboardOrders";
+import { useAccount } from "wagmi";
 
 const Dashboard = () => {
   const [isPublished, setIsPublished] = useState(false);
+  const { address } = useAccount();
 
   const dispatch = useAppDispatch();
   const searchText = useAppSelector(selectBlogSearch);
-  const navigate = useNavigate();
 
   const theme = useTheme();
 
@@ -38,10 +24,6 @@ const Dashboard = () => {
 
   const handleSearchSubmit = (evt: any) => {
     if (evt.key === "Enter") dispatch(getAllBlogs({ search: search, page: 1 }));
-  };
-
-  const handleDetail = () => {
-    navigate("/sell");
   };
 
   const label = { inputProps: { "aria-label": "Checkbox demo" } };
@@ -156,206 +138,20 @@ const Dashboard = () => {
           </Button>
         </Box>
         <Box sx={{ overflow: "auto", width: { sm: "100%" } }}>
-          <Table
-            aria-label="simple table"
-            sx={{
-              borderCollapse: "unset",
-              whiteSpace: "nowrap",
-              borderRadius: "8px",
-              border: "2px solid #00dbe3",
-            }}
-          >
-            <TableHead sx={{ background: "#f3f3f3" }}>
-              <TableRow
-                sx={{
-                  "& th": {
-                    padding: "0px 5px",
-                    borderRight: "2px solid #00dbe3",
-                  },
-                  "& th:first-child": {
-                    borderTopLeftRadius: "8px",
-                  },
-                  "& th:last-child": {
-                    borderRight: "0px",
-                    borderTopRightRadius: "8px",
-                  },
-                }}
-              >
-                <TableCell align="center">
-                  <Text2>Offer ID</Text2>
-                </TableCell>
-                <TableCell>
-                  <Text2>Offer Token</Text2>
-                </TableCell>
-                <TableCell>
-                  <Text2>Buyer token</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>Rate of Return</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>offer Yield</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>% Difference</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>Official price</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>Asked Price</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>% Difference</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>Stock</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>Cart</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>View</Text2>
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              <TableRow
-                hover
-                sx={{
-                  cursor: "pointer",
-                  "& td": {
-                    padding: "0px 5px",
-                    borderRight: "2px solid #00dbe3",
-                  },
-                  "& td:last-child": { borderRight: "0px" },
-                }}
-              >
-                <TableCell align="center">
-                  <Text2>371</Text2>
-                </TableCell>
-                <TableCell>
-                  <Text2>Token 1</Text2>
-                </TableCell>
-                <TableCell>
-                  <Text2>USDC</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>10%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>12%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>20%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>$51.35</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>$60.00</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>$16.85%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>12.28838</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <IconButton
-                    aria-label="delete"
-                    onClick={(event: any) => {
-                      event.stopPropagation();
-                    }}
-                  >
-                    <ShoppingCartOutlinedIcon
-                      sx={{ fontSize: "24px", color: "#00dbe3" }}
-                    />
-                  </IconButton>
-                </TableCell>
-                <TableCell align="center">
-                  <IconButton
-                    aria-label="delete"
-                    onClick={(event: any) => {
-                      event.stopPropagation();
-                      handleDetail();
-                    }}
-                  >
-                    <RemoveRedEyeOutlinedIcon
-                      sx={{ fontSize: "24px", color: "#00dbe3" }}
-                    />
-                  </IconButton>
-                </TableCell>
-              </TableRow>
-              <TableRow
-                hover
-                sx={{
-                  cursor: "pointer",
-                  "& td": {
-                    padding: "0px 5px",
-                    borderRight: "2px solid #00dbe3",
-                  },
-                  "& td:last-child": { borderRight: "0px" },
-                }}
-              >
-                <TableCell align="center">
-                  <Text2>371</Text2>
-                </TableCell>
-                <TableCell>
-                  <Text2>Token 1</Text2>
-                </TableCell>
-                <TableCell>
-                  <Text2>USDC</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>10%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>12%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>20%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>$51.35</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>$60.00</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>$16.85%</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <Text2>12.28838</Text2>
-                </TableCell>
-                <TableCell align="center">
-                  <IconButton
-                    aria-label="delete"
-                    onClick={(event: any) => {
-                      event.stopPropagation();
-                    }}
-                  >
-                    <ShoppingCartOutlinedIcon
-                      sx={{ fontSize: "24px", color: "#00dbe3" }}
-                    />
-                  </IconButton>
-                </TableCell>
-                <TableCell align="center">
-                  <IconButton
-                    aria-label="delete"
-                    onClick={(event: any) => {
-                      event.stopPropagation();
-                      handleDetail();
-                    }}
-                  >
-                    <RemoveRedEyeOutlinedIcon
-                      sx={{ fontSize: "24px", color: "#00dbe3" }}
-                    />
-                  </IconButton>
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
+          {address ? (
+            <DashboardOrders />
+          ) : (
+            <Typography
+              sx={{
+                fontSize: "32px",
+                lineHeight: "60px",
+                color: "#aa1414ff",
+                fontWeight: 400,
+              }}
+            >
+              Wallet not connected
+            </Typography>
+          )}
         </Box>
       </Box>
     </Box>
